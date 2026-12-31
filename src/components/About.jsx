@@ -67,7 +67,6 @@ const PILLARS = [
 ]
 
 function StackedPillarCard({ pillar, index }) {
-  // أول بطاقة (الرؤية) تظهر من مكانها بهدوء، والباقي يجي من اليمين فوقها
   const isFirst = index === 0
   const startX = isFirst ? 0 : 120
 
@@ -75,9 +74,9 @@ function StackedPillarCard({ pillar, index }) {
     <div
       className="sticky"
       style={{
-        top: `${100 + index * 12}px`, // مسافة بسيطة عشان تبان حواف البطاقات تحت بعضها
+        top: `${100 + index * 12}px`,
         zIndex: index + 1,
-        marginBottom: '28vh', // مسافة تمرير مريحة بين كل بطاقة والتي فوقها
+        marginBottom: '28vh',
       }}
     >
       <motion.article
@@ -138,31 +137,7 @@ export default function About() {
         <p className="text-gold-pale text-lg font-bold">مَدار… ليستقيم المسار.</p>
       </motion.div>
 
-      {/* الافتتاحية */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        className="glass-card p-7 mb-10 border-gold-light/50"
-        style={{ background: 'linear-gradient(145deg, rgba(20, 42, 66, 0.78), rgba(10, 22, 37, 0.85))' }}
-      >
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-3.5">
-          <h3 className="text-xl font-extrabold text-gold-light flex items-center gap-2.5">
-            <i className="fa-solid fa-feather-pointed"></i> الافتتاحية
-          </h3>
-          <span className="pill">The Opening · Where Ambition Finds Balance</span>
-        </div>
-        <p className="text-gold-pale text-lg font-bold mb-3">حيث تلتقي استقامة الأرقام بتموّجات الروح.</p>
-        <p className="text-slate-200 leading-8 mb-3">
-          في عالمٍ لا يكفّ عن الدوران، حيث تطغى جلبة الأرقام على همس الذات، وتضطرب بوصلة التوازن بين صعود السلالم المهنية وسكينة الروح؛ بزغت مَدار.
-        </p>
-        <p className="text-slate-200 leading-8">
-          نحن لا نمنحك خارطة طريق فحسب، بل نعيد صياغة علاقتك بالنجاح؛ ليغدو إنجازاً لا يستنزفك، وطموحاً لا يفقدك اتزانك، ومساراً تصنعه بوعي، وتمضي فيه بثقة واستدامة.
-        </p>
-      </motion.div>
-
-      {/* الركائز المتراكمة (كل بطاقة تجي من اليمين فوق اللي قبلها) */}
+      {/* الركائز المتراكمة تبدأ مباشرة من الرؤية */}
       <div className="max-w-3xl mx-auto pb-12">
         {PILLARS.map((p, i) => (
           <StackedPillarCard key={p.title} pillar={p} index={i} />
