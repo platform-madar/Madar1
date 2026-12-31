@@ -55,52 +55,72 @@ const PILLARS = [
       'لكل مدار اختصاصه، ولكل خدمة أثرها، وجميعها تلتقي عند هدف واحد: تقديم قيمة نوعية، وصناعة فرص أوسع، وتمكين الإنسان والمؤسسة من بلوغ غاياتهما بثقة وكفاءة.',
     ],
   },
+  {
+    icon: 'fa-solid fa-route',
+    title: '7. لماذا مَدار؟ | Why MADAR?',
+    sub: 'The Difference That Matters – قيمة تصنع الفرق',
+    featured: true,
+    texts: [
+      'لأننا نؤمن أن لكل طموح مساراً يستحق أن يُبنى على معرفة، ولكل تحدٍّ حلاً يبدأ من فهمه. في مَدار، تتكامل الخبرات وتتعدد التخصصات تحت مظلة واحدة؛ لنقرّب المعرفة، ونفتح آفاق الفرص، ونحوّل الأفكار إلى خطوات، والطموحات إلى نتائج ملموسة.',
+    ],
+  },
 ]
 
-const WHY_TEXTS = [
-  'لأننا نؤمن أن لكل طموح مساراً يستحق أن يُبنى على معرفة، ولكل تحدٍّ حلاً يبدأ من فهمه. في مَدار، تتكامل الخبرات وتتعدد التخصصات تحت مظلة واحدة؛ لنقرّب المعرفة، ونفتح آفاق الفرص، ونحوّل الأفكار إلى خطوات، والطموحات إلى نتائج ملموسة.',
-]
-
-function PillarCard({ pillar, index, featured = false }) {
-  const startX = index % 2 === 0 ? 80 : -80
+function StackedPillarCard({ pillar, index }) {
+  // أول بطاقة (الرؤية) تظهر من مكانها بهدوء، والباقي يجي من اليمين فوقها
+  const isFirst = index === 0
+  const startX = isFirst ? 0 : 120
 
   return (
-    <motion.article
-      initial={{ opacity: 0, x: startX }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.65, ease: 'easeOut', delay: (index % 2) * 0.1 }}
-      whileHover={{ y: -5 }}
-      className={`glass-card p-6 flex flex-col gap-3.5 ${featured ? 'md:col-span-2 border-gold/60' : ''}`}
+    <div
+      className="sticky"
+      style={{
+        top: `${100 + index * 12}px`, // مسافة بسيطة عشان تبان حواف البطاقات تحت بعضها
+        zIndex: index + 1,
+        marginBottom: '28vh', // مسافة تمرير مريحة بين كل بطاقة والتي فوقها
+      }}
     >
-      <div className="flex items-center gap-3.5">
-        <div className="icon-box"><i className={pillar.icon}></i></div>
-        <h3 className="text-lg font-extrabold text-gold-light leading-snug">{pillar.title}</h3>
-      </div>
-      <span className="pill self-start">{pillar.sub}</span>
-      {pillar.texts?.map((t, i) => (
-        <p key={i} className="text-slate-200 text-[0.95rem] leading-8">{t}</p>
-      ))}
-      {pillar.goals && (
-        <ul className="flex flex-col gap-3">
-          {pillar.goals.map((g, i) => (
-            <li
-              key={i}
-              className="text-slate-200 text-[0.94rem] leading-8 pr-4 relative"
-              style={{ listStyle: 'none' }}
-              dangerouslySetInnerHTML={{ __html: g.replace('<strong>', "<strong class='text-gold-light'>") }}
-            />
-          ))}
-        </ul>
-      )}
-      {featured && <p className="text-gold-light text-lg font-extrabold">مَدار… ليستقيم المسار.</p>}
-    </motion.article>
+      <motion.article
+        initial={{ opacity: 0, x: startX, scale: 0.98 }}
+        whileInView={{ opacity: 1, x: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.65, ease: 'easeOut' }}
+        className={`glass-card p-6 sm:p-8 flex flex-col gap-3.5 shadow-2xl ${
+          pillar.featured ? 'border-gold/60' : 'border-gold/35'
+        }`}
+        style={{
+          background: 'linear-gradient(145deg, rgba(16, 34, 54, 0.98), rgba(8, 18, 30, 0.99))',
+        }}
+      >
+        <div className="flex items-center gap-3.5">
+          <div className="icon-box"><i className={pillar.icon}></i></div>
+          <h3 className="text-lg sm:text-xl font-extrabold text-gold-light leading-snug">{pillar.title}</h3>
+        </div>
+        <span className="pill self-start">{pillar.sub}</span>
+        {pillar.texts?.map((t, i) => (
+          <p key={i} className="text-slate-200 text-[0.95rem] leading-8">{t}</p>
+        ))}
+        {pillar.goals && (
+          <ul className="flex flex-col gap-3">
+            {pillar.goals.map((g, i) => (
+              <li
+                key={i}
+                className="text-slate-200 text-[0.94rem] leading-8 pr-4 relative"
+                style={{ listStyle: 'none' }}
+                dangerouslySetInnerHTML={{ __html: g.replace('<strong>', "<strong class='text-gold-light'>") }}
+              />
+            ))}
+          </ul>
+        )}
+        {pillar.featured && <p className="text-gold-light text-lg font-extrabold">مَدار… ليستقيم المسار.</p>}
+      </motion.article>
+    </div>
   )
 }
 
 export default function About() {
   return (
-    <section id="about" className="relative z-10 py-16 overflow-x-hidden">
+    <section id="about" className="relative z-10 py-16 overflow-x-clip">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -120,11 +140,11 @@ export default function About() {
 
       {/* الافتتاحية */}
       <motion.div
-        initial={{ opacity: 0, x: 80 }}
-        whileInView={{ opacity: 1, x: 0 }}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.65, ease: 'easeOut' }}
-        className="glass-card p-7 mb-6 border-gold-light/50"
+        transition={{ duration: 0.6, ease: 'easeOut' }}
+        className="glass-card p-7 mb-10 border-gold-light/50"
         style={{ background: 'linear-gradient(145deg, rgba(20, 42, 66, 0.78), rgba(10, 22, 37, 0.85))' }}
       >
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3.5">
@@ -142,21 +162,11 @@ export default function About() {
         </p>
       </motion.div>
 
-      {/* الركائز */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {/* الركائز المتراكمة (كل بطاقة تجي من اليمين فوق اللي قبلها) */}
+      <div className="max-w-3xl mx-auto pb-12">
         {PILLARS.map((p, i) => (
-          <PillarCard key={p.title} pillar={p} index={i} />
+          <StackedPillarCard key={p.title} pillar={p} index={i} />
         ))}
-        <PillarCard
-          index={PILLARS.length}
-          featured
-          pillar={{
-            icon: 'fa-solid fa-route',
-            title: '7. لماذا مَدار؟ | Why MADAR?',
-            sub: 'The Difference That Matters – قيمة تصنع الفرق',
-            texts: WHY_TEXTS,
-          }}
-        />
       </div>
     </section>
   )
