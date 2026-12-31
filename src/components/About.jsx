@@ -77,10 +77,13 @@ function StackedPillarCard({ pillar, index }) {
       }}
     >
       <motion.article
-        initial={{ opacity: 0, x: 140, scale: 0.98 }}
-        whileInView={{ opacity: 1, x: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.65, ease: 'easeOut' }}
+        initial={{ opacity: 0, x: 80, scale: 0.96, filter: 'blur(4px)' }}
+        whileInView={{ opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{
+          duration: 0.75,
+          ease: [0.22, 1, 0.36, 1],
+        }}
         className={`glass-card p-6 sm:p-8 flex flex-col gap-3.5 shadow-2xl ${
           pillar.featured ? 'border-gold/60' : 'border-gold/35'
         }`}
@@ -134,7 +137,6 @@ export default function About() {
         <p className="text-gold-pale text-lg font-bold">مَدار… ليستقيم المسار.</p>
       </motion.div>
 
-      {/* الركائز المتراكمة - جميعها تدخل من اليمين */}
       <div className="max-w-3xl mx-auto pb-12">
         {PILLARS.map((p, i) => (
           <StackedPillarCard key={p.title} pillar={p} index={i} />
