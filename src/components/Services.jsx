@@ -163,22 +163,43 @@ function ServiceCard({ service, index }) {
                   type="button"
                   onClick={() => toggleItem(item.id)}
                   aria-pressed={isSelected}
-                  className={`w-full text-right rounded-xl px-4 py-3 text-sm sm:text-[0.95rem] leading-7 border transition flex items-start gap-3 ${
+                  className={`w-full text-right rounded-xl px-4 py-3.5 text-sm sm:text-[0.95rem] leading-7 border transition-all duration-300 flex items-center justify-between gap-3 relative overflow-hidden ${
                     isSelected
-                      ? 'border-gold bg-gold/15 text-gold-light font-semibold shadow-sm'
-                      : 'border-white/10 bg-black/25 text-slate-200 hover:border-gold/45'
+                      ? 'border-gold/70 bg-gradient-to-l from-gold/20 via-gold/10 to-transparent text-gold-light font-semibold shadow-[0_0_20px_rgba(230,198,119,0.12)]'
+                      : 'border-white/10 bg-black/25 text-slate-200 hover:border-gold/35 hover:bg-white/[0.03]'
                   }`}
                 >
+                  {/* الخط الذهبي العمودي على اليمين عند التحديد */}
                   <span
-                    className={`mt-1 w-5 h-5 shrink-0 rounded-md border flex items-center justify-center text-xs transition ${
+                    className={`absolute right-0 top-0 bottom-0 w-1 transition-all duration-300 ${
+                      isSelected ? 'bg-gold shadow-[0_0_12px_#e6c677]' : 'bg-transparent'
+                    }`}
+                  />
+
+                  <div className="flex items-start gap-3 pr-2">
+                    {/* شارة الحرف (أ، ب، ج) */}
+                    <span
+                      className={`mt-0.5 w-7 h-7 shrink-0 rounded-lg border flex items-center justify-center text-xs font-bold transition-all duration-300 ${
+                        isSelected
+                          ? 'border-gold bg-gold text-night-900 shadow-md'
+                          : 'border-gold/30 bg-gold/5 text-gold-pale'
+                      }`}
+                    >
+                      {item.label.charAt(0)}
+                    </span>
+                    <span>{item.label.slice(2).trim()}</span>
+                  </div>
+
+                  {/* كبسولة الحالة */}
+                  <span
+                    className={`shrink-0 text-[11px] px-2.5 py-1 rounded-full border transition-all duration-300 hidden sm:inline-flex ${
                       isSelected
-                        ? 'border-gold bg-gold text-night-900'
-                        : 'border-gold/40 text-transparent'
+                        ? 'border-gold/60 bg-gold/20 text-gold-light'
+                        : 'border-white/10 text-slate-400'
                     }`}
                   >
-                    <i className="fa-solid fa-check"></i>
+                    {isSelected ? 'مُختار' : '+ إضافة'}
                   </span>
-                  <span>{item.label}</span>
                 </button>
               )
             })}
