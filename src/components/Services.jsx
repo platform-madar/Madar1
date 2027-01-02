@@ -98,6 +98,7 @@ function ServiceCard({ service, index }) {
   const [notice, setNotice] = useState('')
 
   const isUnavailable = Boolean(service.unavailable)
+  const slideX = index % 2 === 0 ? 80 : -80
 
   const toggleItem = (id) => {
     if (isUnavailable) return
@@ -141,14 +142,15 @@ function ServiceCard({ service, index }) {
       }}
     >
       <motion.article
-        initial={{ opacity: 0, x: 80, scale: 0.96, filter: 'blur(4px)' }}
+        initial={{ opacity: 0, x: slideX, scale: 0.96, filter: 'blur(4px)' }}
         whileInView={{ opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: 0.15, margin: '-40px' }}
         transition={{
           duration: 0.75,
+          delay: 0.06,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="glass-card p-5 sm:p-8 flex flex-col justify-between gap-4 shadow-2xl border-gold/35 min-h-[430px] sm:min-h-[460px] max-h-[540px]"
+        className="glass-card will-change-transform p-5 sm:p-8 flex flex-col justify-between gap-4 shadow-2xl border-gold/35 min-h-[430px] sm:min-h-[460px] max-h-[540px]"
         style={{
           background: 'linear-gradient(145deg, rgba(16, 34, 54, 0.99), rgba(8, 18, 30, 1))',
         }}
@@ -336,8 +338,8 @@ export default function Services() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="text-center mb-12"
       >
         <h2 className="text-3xl sm:text-4xl font-extrabold text-gold-light mb-3 flex items-center justify-center gap-3">
