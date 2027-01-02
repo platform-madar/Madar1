@@ -29,7 +29,7 @@ const PILLARS = [
     ],
   },
   {
-    icon: 'fa-solid fa-sparkles',
+    icon: 'fa-solid fa-rocket',
     title: '4. التطلعات | The Aspirations',
     sub: 'Beyond the Limits – ما وراء المدى',
     texts: [
@@ -67,6 +67,8 @@ const PILLARS = [
 ]
 
 function StackedPillarCard({ pillar, index }) {
+  const slideX = index % 2 === 0 ? 80 : -80
+
   return (
     <div
       className="sticky mb-12 sm:mb-16"
@@ -76,12 +78,12 @@ function StackedPillarCard({ pillar, index }) {
       }}
     >
       <motion.article
-        initial={{ opacity: 0, x: 80, scale: 0.96, filter: 'blur(4px)' }}
+        initial={{ opacity: 0, x: slideX, scale: 0.96, filter: 'blur(4px)' }}
         whileInView={{ opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' }}
         viewport={{ once: true, amount: 0.15, margin: '-40px' }}
         transition={{
           duration: 0.75,
-          delay: Math.min(index * 0.04, 0.2),
+          delay: 0.06,
           ease: [0.22, 1, 0.36, 1],
         }}
         className={`glass-card will-change-transform p-5 sm:p-8 flex flex-col justify-between gap-4 shadow-2xl min-h-[430px] sm:min-h-[460px] max-h-[540px] ${
