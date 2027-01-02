@@ -100,6 +100,7 @@ function ServiceCard({ service, index }) {
   const isUnavailable = Boolean(service.unavailable)
 
   const toggleItem = (id) => {
+    if (isUnavailable) return
     setNotice('')
     setSelectedIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
@@ -170,68 +171,101 @@ function ServiceCard({ service, index }) {
               <span className="pill text-xs">محدد: {selectedIds.length}</span>
             )}
             {isUnavailable && (
-              <span className="text-xs px-3 py-1 rounded-full border border-amber-400/40 bg-amber-500/10 text-amber-200">
+              <span className="text-xs px-3 py-1 rounded-full border border-gold/40 bg-gold/10 text-gold-pale">
                 غير متاح حالياً
               </span>
             )}
           </div>
 
-          <div className="mt-4 flex flex-col gap-2.5" role="group" aria-label={`بنود ${service.title}`}>
-            {service.items.map((item) => {
-              const isSelected = selectedIds.includes(item.id)
-              const dashIndex = item.label.indexOf('-')
-              const badge = dashIndex !== -1 ? item.label.slice(0, dashIndex).trim() : item.label.charAt(0)
-              const text = dashIndex !== -1 ? item.label.slice(dashIndex + 1).trim() : item.label
+          <div className="relative mt-4">
+            <div
+              className={`flex flex-col gap-2.5 transition-all duration-300 ${
+                isUnavailable ? 'blur-[6px] opacity-55 select-none pointer-events-none' : ''
+              }`}
+              role="group"
+              aria-label={`بنود ${service.title}`}
+              aria-hidden={isUnavailable}
+            >
+              {service.items.map((item) => {
+                const isSelected = selectedIds.includes(item.id)
+                const dashIndex = item.label.indexOf('-')
+                const badge =
+                  dashIndex !== -1 ? item.label.slice(0, dashIndex).trim() : item.label.charAt(0)
+                const text =
+                  dashIndex !== -1 ? item.label.slice(dashIndex + 1).trim() : item.label
 
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => toggleItem(item.id)}
-                  aria-pressed={isSelected}
-                  className={`w-full text-right rounded-xl px-4 py-3.5 text-sm sm:text-[0.95rem] leading-7 border transition-all duration-300 flex items-center justify-between gap-3 relative overflow-hidden ${
-                    isSelected
-                      ? 'border-gold/70 bg-gradient-to-l from-gold/20 via-gold/10 to-transparent text-gold-light font-semibold shadow-[0_0_20px_rgba(230,198,119,0.12)]'
-                      : 'border-white/10 bg-black/25 text-slate-200 hover:border-gold/35 hover:bg-white/[0.03]'
-                  }`}
-                >
-                  <span
-                    className={`absolute right-0 top-0 bottom-0 w-1 transition-all duration-300 ${
-                      isSelected ? 'bg-gold shadow-[0_0_12px_#e6c677]' : 'bg-transparent'
-                    }`}
-                  />
-
-                  <div className="flex items-start gap-3 pr-2">
-                    <span
-                      className={`mt-0.5 w-7 h-7 shrink-0 rounded-lg border flex items-center justify-center text-xs font-bold transition-all duration-300 ${
-                        isSelected
-                          ? 'border-gold bg-gold text-night-900 shadow-md'
-                          : 'border-gold/30 bg-gold/5 text-gold-pale'
-                      }`}
-                    >
-                      {badge}
-                    </span>
-                    <span>{text}</span>
-                  </div>
-
-                  <span
-                    className={`shrink-0 text-[11px] px-2.5 py-1 rounded-full border transition-all duration-300 hidden sm:inline-flex ${
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    disabled={isUnavailable}
+                    onClick={() => toggleItem(item.id)}
+                    aria-pressed={isSelected}
+                    className={`w-full text-right rounded-xl px-4 py-3.5 text-sm sm:text-[0.95rem] leading-7 border transition-all duration-300 flex items-center justify-between gap-3 relative overflow-hidden ${
                       isSelected
-                        ? 'border-gold/60 bg-gold/20 text-gold-light'
-                        : 'border-white/10 text-slate-400'
+                        ? 'border-gold/70 bg-gradient-to-l from-gold/20 via-gold/10 to-transparent text-gold-light font-semibold shadow-[0_0_20px_rgba(230,198,119,0.12)]'
+                        : 'border-white/10 bg-black/25 text-slate-200 hover:border-gold/35 hover:bg-white/[0.03]'
                     }`}
                   >
-                    {isSelected ? 'مُختار' : '+ إضافة'}
-                  </span>
-                </button>
-              )
-            })}
+                    <span
+                      className={`absolute right-0 top-0 bottom-0 w-1 transition-all duration-300 ${
+                        isSelected ? 'bg-gold shadow-[0_0_12px_#e6c677]' : 'bg-transparent'
+                      }`}
+                    />
+
+                    <div className="flex items-start gap-3 pr-2">
+                      <span
+                        className={`mt-0.5 w-7 h-7 shrink-0 rounded-lg border flex items-center justify-center text-xs font-bold transition-all duration-300 ${
+                          isSelected
+                            ? 'border-gold bg-gold text-night-900 shadow-md'
+                            : 'border-gold/30 bg-gold/5 text-gold-pale'
+                        }`}
+                      >
+                        {badge}
+                      </span>
+                      <span>{text}</span>
+                    </div>
+
+                    <span
+                      className={`shrink-0 text-[11px] px-2.5 py-1 rounded-full border transition-all duration-300 hidden sm:inline-flex ${
+                        isSelected
+                          ? 'border-gold/60 bg-gold/20 text-gold-light'
+                          : 'border-white/10 text-slate-400'
+                      }`}
+                    >
+                      {isSelected ? 'مُختار' : '+ إضافة'}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+
+            {isUnavailable && (
+              <div
+                className="absolute inset-0 rounded-2xl border border-gold/30 flex flex-col items-center justify-center gap-2 px-4 text-center"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(6, 19, 33, 0.52), rgba(6, 19, 33, 0.72))',
+                  backdropFilter: 'blur(3px)',
+                }}
+              >
+                <div className="w-10 h-10 rounded-full border border-gold/45 bg-gold/10 flex items-center justify-center text-gold-light">
+                  <i className="fa-solid fa-lock text-sm"></i>
+                </div>
+                <p className="text-sm sm:text-base font-bold text-gold-light">
+                  الأنظمة قيد التجهيز
+                </p>
+                <p className="text-xs text-slate-300 max-w-xs">
+                  قائمة الأنظمة مموهة مؤقتاً والخدمة غير متاحة للطلب حالياً.
+                </p>
+              </div>
+            )}
           </div>
         </div>
 
         <div className="w-full shrink-0 pt-3 border-t border-gold/15">
           {isUnavailable ? (
-            <div className="w-full rounded-xl px-4 py-3 border border-amber-400/35 bg-amber-500/10 text-amber-200 text-sm font-semibold flex items-center justify-center gap-2.5 text-center">
+            <div className="w-full rounded-xl px-4 py-3 border border-gold/30 bg-gold/5 text-gold-pale text-sm font-semibold flex items-center justify-center gap-2.5 text-center">
               <i className="fa-solid fa-circle-info"></i>
               <span>الخدمة غير متاحة حالياً</span>
             </div>
