@@ -169,7 +169,6 @@ function ServiceCard({ service, index }) {
                       : 'border-white/10 bg-black/25 text-slate-200 hover:border-gold/35 hover:bg-white/[0.03]'
                   }`}
                 >
-                  {/* الخط الذهبي العمودي على اليمين عند التحديد */}
                   <span
                     className={`absolute right-0 top-0 bottom-0 w-1 transition-all duration-300 ${
                       isSelected ? 'bg-gold shadow-[0_0_12px_#e6c677]' : 'bg-transparent'
@@ -177,7 +176,6 @@ function ServiceCard({ service, index }) {
                   />
 
                   <div className="flex items-start gap-3 pr-2">
-                    {/* شارة الحرف (أ، ب، ج) */}
                     <span
                       className={`mt-0.5 w-7 h-7 shrink-0 rounded-lg border flex items-center justify-center text-xs font-bold transition-all duration-300 ${
                         isSelected
@@ -190,7 +188,6 @@ function ServiceCard({ service, index }) {
                     <span>{item.label.slice(2).trim()}</span>
                   </div>
 
-                  {/* كبسولة الحالة */}
                   <span
                     className={`shrink-0 text-[11px] px-2.5 py-1 rounded-full border transition-all duration-300 hidden sm:inline-flex ${
                       isSelected
@@ -236,7 +233,7 @@ function ServiceCard({ service, index }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.96 }}
                 transition={{ duration: 0.22 }}
-                className="mt-3 flex items-center flex-wrap gap-2.5 p-3 rounded-xl border border-gold/45 bg-night-800/85"
+                className="mt-3.5 w-full grid grid-cols-2 sm:grid-cols-4 gap-3.5 p-3.5 rounded-2xl border border-gold/45 bg-night-800/90"
               >
                 {SOCIAL_ICONS.map((s) => (
                   <a
@@ -246,10 +243,11 @@ function ServiceCard({ service, index }) {
                     rel="noopener noreferrer"
                     title={s.label}
                     aria-label={s.label}
-                    className="w-10 h-10 rounded-xl flex items-center justify-center text-white text-lg transition-transform hover:-translate-y-1 hover:scale-105"
+                    className="w-full py-3 px-2 rounded-xl flex flex-col items-center justify-center gap-1.5 text-white transition-transform hover:-translate-y-1 hover:scale-[1.03] shadow-md"
                     style={{ background: s.color }}
                   >
-                    <i className={s.icon}></i>
+                    <i className={`${s.icon} text-xl`}></i>
+                    <span className="text-xs font-bold tracking-wide">{s.label}</span>
                   </a>
                 ))}
               </motion.div>
