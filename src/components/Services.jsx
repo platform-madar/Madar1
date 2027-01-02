@@ -116,11 +116,10 @@ function ServiceCard({ service, index }) {
 
   return (
     <div
-      className="sticky"
+      className="sticky mb-12 sm:mb-16"
       style={{
-        top: `${100 + index * 12}px`,
+        top: `${104 + index * 10}px`,
         zIndex: index + 1,
-        marginBottom: '26vh',
       }}
     >
       <motion.article
@@ -131,12 +130,12 @@ function ServiceCard({ service, index }) {
           duration: 0.75,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="glass-card p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-2xl border-gold/35"
+        className="glass-card p-5 sm:p-8 flex flex-col justify-between gap-4 shadow-2xl border-gold/35 min-h-[430px] sm:min-h-[460px] max-h-[540px]"
         style={{
-          background: 'linear-gradient(145deg, rgba(16, 34, 54, 0.98), rgba(8, 18, 30, 0.99))',
+          background: 'linear-gradient(145deg, rgba(16, 34, 54, 0.99), rgba(8, 18, 30, 1))',
         }}
       >
-        <div>
+        <div className="overflow-y-auto pr-0.5 pl-1 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3.5">
               <div className="icon-box">
@@ -186,7 +185,7 @@ function ServiceCard({ service, index }) {
           </div>
         </div>
 
-        <div className="w-full">
+        <div className="w-full shrink-0 pt-3 border-t border-gold/15">
           <div className="flex flex-wrap items-center gap-2.5">
             <button type="button" onClick={handleRequestClick} className="btn-gold w-full sm:w-auto">
               <i className={`fa-solid ${open ? 'fa-chevron-down' : 'fa-arrow-left'}`}></i>
