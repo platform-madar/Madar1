@@ -78,12 +78,13 @@ function StackedPillarCard({ pillar, index }) {
       <motion.article
         initial={{ opacity: 0, x: 80, scale: 0.96, filter: 'blur(4px)' }}
         whileInView={{ opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: 0.15, margin: '-40px' }}
         transition={{
           duration: 0.75,
+          delay: Math.min(index * 0.04, 0.2),
           ease: [0.22, 1, 0.36, 1],
         }}
-        className={`glass-card p-5 sm:p-8 flex flex-col justify-between gap-4 shadow-2xl min-h-[430px] sm:min-h-[460px] max-h-[540px] ${
+        className={`glass-card will-change-transform p-5 sm:p-8 flex flex-col justify-between gap-4 shadow-2xl min-h-[430px] sm:min-h-[460px] max-h-[540px] ${
           pillar.featured ? 'border-gold/60' : 'border-gold/35'
         }`}
         style={{
@@ -140,8 +141,8 @@ export default function About() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="text-center mb-10"
       >
         <span className="pill mb-4">
