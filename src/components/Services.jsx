@@ -1,6 +1,74 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { SERVICES, SOCIALS, WHATSAPP_NUMBER } from '../data'
+import { SOCIALS, WHATSAPP_NUMBER } from '../data'
+
+const MADAR_SERVICES = [
+  {
+    id: 'legal',
+    icon: 'fa-solid fa-scale-balanced',
+    title: '1. مدار القانون',
+    subtitle: 'حوكمة العقود والامتثال المؤسسي',
+    items: [
+      { id: 'legal-a', label: 'أ- صياغة العقود التجارية والقانونية بدقة واحترافية.' },
+      { id: 'legal-b', label: 'ب- استشارات قانونية متخصصة.' },
+      { id: 'legal-c', label: 'ج- المراجعة والتدقيق على الوثائق والاتفاقيات.' },
+    ],
+  },
+  {
+    id: 'advisory',
+    icon: 'fa-solid fa-chart-line',
+    title: '2. مدار الاستشارات',
+    subtitle: 'توجيه استراتيجي ومالي وإداري',
+    items: [
+      {
+        id: 'advisory-a',
+        label:
+          'أ- مَدار الاستشارات الخاصة و الدعم: جلسات توجيه فردية عابرة للتخصصات تجمع بين حل المشكلات المهنية والمالية والتدريب القيادي النفسي (تنتهي بـ"خارطة طريق" للمستفيد).',
+      },
+      { id: 'advisory-b', label: 'ب- الاستشارات الإدارية والحلول المحاسبية الذكية.' },
+      { id: 'advisory-c', label: 'ج- التخطيط والتحليل والتطوير المؤسسي والمهني.' },
+    ],
+  },
+  {
+    id: 'education',
+    icon: 'fa-solid fa-graduation-cap',
+    title: '3. مدار التعليم',
+    subtitle: 'تحويل المعرفة إلى مهارة وأثر',
+    items: [
+      {
+        id: 'education-a',
+        label: 'أ- برنامج التميز المتزن: دورة تدريبية متكاملة، تشرح نظام إدارة الذات والأعمال.',
+      },
+      { id: 'education-b', label: 'ب- ندوات ودورات مسجلة، ورش عمل قصيرة، وكتب إلكترونية.' },
+      { id: 'education-c', label: 'ج- التدقيق اللغوي للأبحاث والرسائل العلمية.' },
+    ],
+  },
+  {
+    id: 'tech',
+    icon: 'fa-solid fa-microchip',
+    title: '4. مدار التقنية',
+    subtitle: 'هوية بصرية ومنصات رقمية متكاملة',
+    items: [
+      { id: 'tech-a', label: 'أ- التصميم الفني والهوية البصرية المبتكرة.' },
+      { id: 'tech-b', label: 'ب- البرمجة والحلول الرقمية.' },
+      { id: 'tech-c', label: 'ج- إنشاء منصات ومواقع رقمية.' },
+    ],
+  },
+  {
+    id: 'business',
+    icon: 'fa-solid fa-briefcase',
+    title: '5. مدار الأعمال والاستثمار',
+    subtitle: 'مجتمعات نخبة وتطوير الفرص',
+    items: [
+      {
+        id: 'business-a',
+        label:
+          'أ- نادي مدار لنخبة الأعمال: عضوية مغلقة (سنوية) لمشتركي برامج مدار ورواد الأعمال، تضم لقاءات شهرية مغلقة مع الدكتورة ولاء، ونقاشات وتبادل خبرات.',
+      },
+      { id: 'business-b', label: 'ب- تطوير المشاريع والاستثمار.' },
+    ],
+  },
+]
 
 const SOCIAL_ICONS = [
   { key: 'whatsapp', icon: 'fa-brands fa-whatsapp', label: 'واتساب', color: '#25D366' },
@@ -10,10 +78,41 @@ const SOCIAL_ICONS = [
 ]
 
 function ServiceCard({ service, index }) {
+  const [selectedIds, setSelectedIds] = useState([])
   const [open, setOpen] = useState(false)
+  const [notice, setNotice] = useState('')
 
-  const waUrl = (name) =>
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`مرحباً، أرغب في طلب خدمة: ${name}`)}`
+  const toggleItem = (id) => {
+    setNotice('')
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    )
+  }
+
+  const selectedLabels = service.items
+    .filter((item) => selectedIds.includes(item.id))
+    .map((item) => item.label)
+
+  const buildOrderSummary = () => {
+    if (!selectedLabels.length) return service.title
+    return `${service.title}\n- ${selectedLabels.join('\n- ')}`
+  }
+
+  const waUrl = () => {
+    const summary = buildOrderSummary()
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      `مرحباً، أرغب في طلب خدمة من منصة مَدار:\n${summary}`
+    )}`
+  }
+
+  const handleRequestClick = () => {
+    if (!selectedIds.length) {
+      setNotice('اختر بنداً واحداً أو أكثر لتخصيص الطلب، أو أكمل عبر القنوات لاستفسار عام.')
+    } else {
+      setNotice('')
+    }
+    setOpen((prev) => !prev)
+  }
 
   return (
     <div
@@ -21,7 +120,7 @@ function ServiceCard({ service, index }) {
       style={{
         top: `${100 + index * 12}px`,
         zIndex: index + 1,
-        marginBottom: '28vh',
+        marginBottom: '26vh',
       }}
     >
       <motion.article
@@ -32,23 +131,83 @@ function ServiceCard({ service, index }) {
           duration: 0.75,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="glass-card p-6 sm:p-8 flex flex-col justify-between gap-4 shadow-2xl border-gold/35"
+        className="glass-card p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-2xl border-gold/35"
         style={{
           background: 'linear-gradient(145deg, rgba(16, 34, 54, 0.98), rgba(8, 18, 30, 0.99))',
         }}
       >
         <div>
-          <div className="flex items-center gap-3.5">
-            <div className="icon-box"><i className={service.icon}></i></div>
-            <h3 className="text-lg sm:text-xl font-bold text-gold-light leading-snug">{service.title}</h3>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3.5">
+              <div className="icon-box">
+                <i className={service.icon}></i>
+              </div>
+              <div>
+                <h3 className="text-lg sm:text-xl font-bold text-gold-light leading-snug">
+                  {service.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-gold-pale/80 mt-0.5">{service.subtitle}</p>
+              </div>
+            </div>
+
+            {selectedIds.length > 0 && (
+              <span className="pill text-xs">محدد: {selectedIds.length}</span>
+            )}
           </div>
-          <p className="text-slate-300 text-[0.95rem] leading-8 mt-3.5">{service.desc}</p>
+
+          <div className="mt-4 flex flex-col gap-2.5" role="group" aria-label={`بنود ${service.title}`}>
+            {service.items.map((item) => {
+              const isSelected = selectedIds.includes(item.id)
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => toggleItem(item.id)}
+                  aria-pressed={isSelected}
+                  className={`w-full text-right rounded-xl px-4 py-3 text-sm sm:text-[0.95rem] leading-7 border transition flex items-start gap-3 ${
+                    isSelected
+                      ? 'border-gold bg-gold/15 text-gold-light font-semibold shadow-sm'
+                      : 'border-white/10 bg-black/25 text-slate-200 hover:border-gold/45'
+                  }`}
+                >
+                  <span
+                    className={`mt-1 w-5 h-5 shrink-0 rounded-md border flex items-center justify-center text-xs transition ${
+                      isSelected
+                        ? 'border-gold bg-gold text-night-900'
+                        : 'border-gold/40 text-transparent'
+                    }`}
+                  >
+                    <i className="fa-solid fa-check"></i>
+                  </span>
+                  <span>{item.label}</span>
+                </button>
+              )
+            })}
+          </div>
         </div>
 
         <div className="w-full">
-          <button onClick={() => setOpen(!open)} className="btn-gold w-full sm:w-auto">
-            <i className={`fa-solid ${open ? 'fa-chevron-down' : 'fa-arrow-left'}`}></i> اطلب الخدمة
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button type="button" onClick={handleRequestClick} className="btn-gold w-full sm:w-auto">
+              <i className={`fa-solid ${open ? 'fa-chevron-down' : 'fa-arrow-left'}`}></i>
+              {selectedIds.length ? `اطلب المحدد (${selectedIds.length})` : 'اطلب الخدمة'}
+            </button>
+
+            {selectedIds.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedIds([])
+                  setNotice('')
+                }}
+                className="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-white/15 text-slate-300 hover:border-gold/40 hover:text-gold-light transition"
+              >
+                إلغاء التحديد
+              </button>
+            )}
+          </div>
+
+          {notice && <p className="mt-2.5 text-xs text-gold-pale/90">{notice}</p>}
 
           <AnimatePresence>
             {open && (
@@ -62,7 +221,7 @@ function ServiceCard({ service, index }) {
                 {SOCIAL_ICONS.map((s) => (
                   <a
                     key={s.key}
-                    href={s.key === 'whatsapp' ? waUrl(service.title) : SOCIALS[s.key]}
+                    href={s.key === 'whatsapp' ? waUrl() : SOCIALS[s.key]}
                     target="_blank"
                     rel="noopener noreferrer"
                     title={s.label}
@@ -98,18 +257,18 @@ export default function Services() {
           <i className="fa-solid fa-compass-drafting"></i> خدمات منصة مَدار
         </h2>
         <p className="text-slate-300 text-base sm:text-lg leading-8 max-w-2xl mx-auto">
-          حلول متكاملة في المحاسبة، الاستشارات المالية، والأنظمة التقنية لتنظيم أعمالك بدقة ووضوح.
+          اختر المدار والبنود المناسبة لك، ثم أرسل طلبك مباشرة عبر قنوات التواصل.
         </p>
       </motion.div>
 
       <div className="max-w-3xl mx-auto pb-12">
-        {SERVICES.map((s, i) => (
-          <ServiceCard key={s.id} service={s} index={i} />
+        {MADAR_SERVICES.map((service, index) => (
+          <ServiceCard key={service.id} service={service} index={index} />
         ))}
       </div>
 
       <div className="flex flex-wrap gap-3 justify-center">
-        <button onClick={() => goTo('contact')} className="btn-gold">
+        <button type="button" onClick={() => goTo('contact')} className="btn-gold">
           <i className="fa-solid fa-envelope"></i> تواصل معنا مباشرة
         </button>
       </div>
