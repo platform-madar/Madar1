@@ -69,11 +69,10 @@ const PILLARS = [
 function StackedPillarCard({ pillar, index }) {
   return (
     <div
-      className="sticky"
+      className="sticky mb-12 sm:mb-16"
       style={{
-        top: `${100 + index * 12}px`,
+        top: `${104 + index * 10}px`,
         zIndex: index + 1,
-        marginBottom: '28vh',
       }}
     >
       <motion.article
@@ -84,34 +83,52 @@ function StackedPillarCard({ pillar, index }) {
           duration: 0.75,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className={`glass-card p-6 sm:p-8 flex flex-col gap-3.5 shadow-2xl ${
+        className={`glass-card p-5 sm:p-8 flex flex-col justify-between gap-4 shadow-2xl min-h-[430px] sm:min-h-[460px] max-h-[540px] ${
           pillar.featured ? 'border-gold/60' : 'border-gold/35'
         }`}
         style={{
-          background: 'linear-gradient(145deg, rgba(16, 34, 54, 0.98), rgba(8, 18, 30, 0.99))',
+          background: 'linear-gradient(145deg, rgba(16, 34, 54, 0.99), rgba(8, 18, 30, 1))',
         }}
       >
-        <div className="flex items-center gap-3.5">
-          <div className="icon-box"><i className={pillar.icon}></i></div>
-          <h3 className="text-lg sm:text-xl font-extrabold text-gold-light leading-snug">{pillar.title}</h3>
+        <div className="overflow-y-auto pr-0.5 pl-1 flex-1 flex flex-col gap-3.5">
+          <div className="flex items-center gap-3.5">
+            <div className="icon-box">
+              <i className={pillar.icon}></i>
+            </div>
+            <h3 className="text-lg sm:text-xl font-extrabold text-gold-light leading-snug">
+              {pillar.title}
+            </h3>
+          </div>
+
+          <span className="pill self-start">{pillar.sub}</span>
+
+          {pillar.texts?.map((t, i) => (
+            <p key={i} className="text-slate-200 text-[0.95rem] leading-8">
+              {t}
+            </p>
+          ))}
+
+          {pillar.goals && (
+            <ul className="flex flex-col gap-3">
+              {pillar.goals.map((g, i) => (
+                <li
+                  key={i}
+                  className="text-slate-200 text-[0.94rem] leading-8 pr-4 relative"
+                  style={{ listStyle: 'none' }}
+                  dangerouslySetInnerHTML={{
+                    __html: g.replace('<strong>', "<strong class='text-gold-light'>"),
+                  }}
+                />
+              ))}
+            </ul>
+          )}
         </div>
-        <span className="pill self-start">{pillar.sub}</span>
-        {pillar.texts?.map((t, i) => (
-          <p key={i} className="text-slate-200 text-[0.95rem] leading-8">{t}</p>
-        ))}
-        {pillar.goals && (
-          <ul className="flex flex-col gap-3">
-            {pillar.goals.map((g, i) => (
-              <li
-                key={i}
-                className="text-slate-200 text-[0.94rem] leading-8 pr-4 relative"
-                style={{ listStyle: 'none' }}
-                dangerouslySetInnerHTML={{ __html: g.replace('<strong>', "<strong class='text-gold-light'>") }}
-              />
-            ))}
-          </ul>
+
+        {pillar.featured && (
+          <div className="w-full shrink-0 pt-3 border-t border-gold/15">
+            <p className="text-gold-light text-lg font-extrabold">مَدار… ليستقيم المسار.</p>
+          </div>
         )}
-        {pillar.featured && <p className="text-gold-light text-lg font-extrabold">مَدار… ليستقيم المسار.</p>}
       </motion.article>
     </div>
   )
@@ -127,7 +144,9 @@ export default function About() {
         transition={{ duration: 0.6 }}
         className="text-center mb-10"
       >
-        <span className="pill mb-4"><i className="fa-solid fa-orbit"></i> مَدار | MADAR</span>
+        <span className="pill mb-4">
+          <i className="fa-solid fa-orbit"></i> مَدار | MADAR
+        </span>
         <h2
           className="text-3xl sm:text-4xl font-extrabold text-gold-light mb-3"
           style={{ textShadow: '0 0 22px rgba(230, 198, 119, 0.22)' }}
