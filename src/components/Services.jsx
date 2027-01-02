@@ -52,12 +52,27 @@ const MADAR_SERVICES = [
       { id: 'tech-a', label: 'أ- التصميم الفني والهوية البصرية المبتكرة.' },
       { id: 'tech-b', label: 'ب- البرمجة والحلول الرقمية.' },
       { id: 'tech-c', label: 'ج- إنشاء منصات ومواقع رقمية.' },
+      { id: 'tech-d', label: 'د- إعداد وإدارة الشبكات والسيرفرات والدعم التقني.' },
+    ],
+  },
+  {
+    id: 'systems',
+    icon: 'fa-solid fa-server',
+    title: '5. مدار الأنظمة',
+    subtitle: 'الأنظمة المحاسبية والإدارية المعتمدة',
+    unavailable: true,
+    items: [
+      { id: 'systems-a', label: 'أ- نظام يمن سوفت.' },
+      { id: 'systems-b', label: 'ب- نظام إيليت سوفت.' },
+      { id: 'systems-c', label: 'ج- نظام سما سوفت.' },
+      { id: 'systems-d', label: 'د- نظام إبداع سوفت.' },
+      { id: 'systems-e', label: 'هـ- نظام التفوق سوفت.' },
     ],
   },
   {
     id: 'business',
     icon: 'fa-solid fa-briefcase',
-    title: '5. مدار الأعمال والاستثمار',
+    title: '6. مدار الأعمال والاستثمار',
     subtitle: 'مجتمعات نخبة وتطوير الفرص',
     items: [
       {
@@ -81,6 +96,8 @@ function ServiceCard({ service, index }) {
   const [selectedIds, setSelectedIds] = useState([])
   const [open, setOpen] = useState(false)
   const [notice, setNotice] = useState('')
+
+  const isUnavailable = Boolean(service.unavailable)
 
   const toggleItem = (id) => {
     setNotice('')
@@ -149,14 +166,23 @@ function ServiceCard({ service, index }) {
               </div>
             </div>
 
-            {selectedIds.length > 0 && (
+            {selectedIds.length > 0 && !isUnavailable && (
               <span className="pill text-xs">محدد: {selectedIds.length}</span>
+            )}
+            {isUnavailable && (
+              <span className="text-xs px-3 py-1 rounded-full border border-amber-400/40 bg-amber-500/10 text-amber-200">
+                غير متاح حالياً
+              </span>
             )}
           </div>
 
           <div className="mt-4 flex flex-col gap-2.5" role="group" aria-label={`بنود ${service.title}`}>
             {service.items.map((item) => {
               const isSelected = selectedIds.includes(item.id)
+              const dashIndex = item.label.indexOf('-')
+              const badge = dashIndex !== -1 ? item.label.slice(0, dashIndex).trim() : item.label.charAt(0)
+              const text = dashIndex !== -1 ? item.label.slice(dashIndex + 1).trim() : item.label
+
               return (
                 <button
                   key={item.id}
@@ -183,9 +209,9 @@ function ServiceCard({ service, index }) {
                           : 'border-gold/30 bg-gold/5 text-gold-pale'
                       }`}
                     >
-                      {item.label.charAt(0)}
+                      {badge}
                     </span>
-                    <span>{item.label.slice(2).trim()}</span>
+                    <span>{text}</span>
                   </div>
 
                   <span
@@ -204,55 +230,64 @@ function ServiceCard({ service, index }) {
         </div>
 
         <div className="w-full shrink-0 pt-3 border-t border-gold/15">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button type="button" onClick={handleRequestClick} className="btn-gold w-full sm:w-auto">
-              <i className={`fa-solid ${open ? 'fa-chevron-down' : 'fa-arrow-left'}`}></i>
-              {selectedIds.length ? `اطلب المحدد (${selectedIds.length})` : 'اطلب الخدمة'}
-            </button>
+          {isUnavailable ? (
+            <div className="w-full rounded-xl px-4 py-3 border border-amber-400/35 bg-amber-500/10 text-amber-200 text-sm font-semibold flex items-center justify-center gap-2.5 text-center">
+              <i className="fa-solid fa-circle-info"></i>
+              <span>الخدمة غير متاحة حالياً</span>
+            </div>
+          ) : (
+            <>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button type="button" onClick={handleRequestClick} className="btn-gold w-full sm:w-auto">
+                  <i className={`fa-solid ${open ? 'fa-chevron-down' : 'fa-arrow-left'}`}></i>
+                  {selectedIds.length ? `اطلب المحدد (${selectedIds.length})` : 'اطلب الخدمة'}
+                </button>
 
-            {selectedIds.length > 0 && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedIds([])
-                  setNotice('')
-                }}
-                className="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-white/15 text-slate-300 hover:border-gold/40 hover:text-gold-light transition"
-              >
-                إلغاء التحديد
-              </button>
-            )}
-          </div>
-
-          {notice && <p className="mt-2.5 text-xs text-gold-pale/90">{notice}</p>}
-
-          <AnimatePresence>
-            {open && (
-              <motion.div
-                initial={{ opacity: 0, y: -8, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -8, scale: 0.96 }}
-                transition={{ duration: 0.22 }}
-                className="mt-3.5 w-full grid grid-cols-2 sm:grid-cols-4 gap-3.5 p-3.5 rounded-2xl border border-gold/45 bg-night-800/90"
-              >
-                {SOCIAL_ICONS.map((s) => (
-                  <a
-                    key={s.key}
-                    href={s.key === 'whatsapp' ? waUrl() : SOCIALS[s.key]}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={s.label}
-                    aria-label={s.label}
-                    className="w-full py-3 px-2 rounded-xl flex flex-col items-center justify-center gap-1.5 text-white transition-transform hover:-translate-y-1 hover:scale-[1.03] shadow-md"
-                    style={{ background: s.color }}
+                {selectedIds.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedIds([])
+                      setNotice('')
+                    }}
+                    className="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-white/15 text-slate-300 hover:border-gold/40 hover:text-gold-light transition"
                   >
-                    <i className={`${s.icon} text-xl`}></i>
-                    <span className="text-xs font-bold tracking-wide">{s.label}</span>
-                  </a>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
+                    إلغاء التحديد
+                  </button>
+                )}
+              </div>
+
+              {notice && <p className="mt-2.5 text-xs text-gold-pale/90">{notice}</p>}
+
+              <AnimatePresence>
+                {open && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -8, scale: 0.96 }}
+                    transition={{ duration: 0.22 }}
+                    className="mt-3.5 w-full grid grid-cols-2 sm:grid-cols-4 gap-3.5 p-3.5 rounded-2xl border border-gold/45 bg-night-800/90"
+                  >
+                    {SOCIAL_ICONS.map((s) => (
+                      <a
+                        key={s.key}
+                        href={s.key === 'whatsapp' ? waUrl() : SOCIALS[s.key]}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={s.label}
+                        aria-label={s.label}
+                        className="w-full py-3 px-2 rounded-xl flex flex-col items-center justify-center gap-1.5 text-white transition-transform hover:-translate-y-1 hover:scale-[1.03] shadow-md"
+                        style={{ background: s.color }}
+                      >
+                        <i className={`${s.icon} text-xl`}></i>
+                        <span className="text-xs font-bold tracking-wide">{s.label}</span>
+                      </a>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </>
+          )}
         </div>
       </motion.article>
     </div>
